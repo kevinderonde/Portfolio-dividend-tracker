@@ -37,6 +37,7 @@ class PDTConfigFlow(
 
     async def async_step_user(self, user_input=None):
         """Show the configuration method menu."""
+
         return self.async_show_menu(
             step_id="user",
             menu_options=[
@@ -70,6 +71,7 @@ class PDTConfigFlow(
 
     async def async_step_pick_implementation(self, user_input=None):
         """Use the bundled public OAuth implementation."""
+
         return await self.async_step_pdt_oauth()
 
     async def async_step_reauth(self, entry_data):
@@ -80,7 +82,7 @@ class PDTConfigFlow(
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(self, user_input=None):
-        """Confirm reauthentication and retain the original login method."""
+        """Confirm reauthentication using the original login method."""
 
         if user_input is None:
             return self.async_show_form(
@@ -90,15 +92,11 @@ class PDTConfigFlow(
 
         entry = self._get_reauth_entry()
 
-        # Legacy API-token configuration:
-        # Ask the user to enter a replacement token.
-        if (
-            isinstance(entry.data.get("token"), str)
-        ):
+        # Legacy API-token configuration.
+        if isinstance(entry.data.get("token"), str):
             return await self.async_step_api_token()
 
-        # OAuth2 configuration:
-        # Start a new authorization flow.
+        # OAuth2 configuration.
         return await self.async_step_pdt_oauth()
 
     async def async_step_api_token(self, user_input=None):
@@ -152,8 +150,7 @@ class PDTConfigFlow(
                                 errors["base"] = "invalid_response"
 
                             else:
-                                # Reauthentication:
-                                # Update the existing config entry.
+                                # Reauthentication: update the existing entry.
                                 if self.source == SOURCE_REAUTH:
                                     return self.async_update_reload_and_abort(
                                         self._get_reauth_entry(),
@@ -162,8 +159,7 @@ class PDTConfigFlow(
                                         },
                                     )
 
-                                # Initial configuration:
-                                # Create a new config entry.
+                                # Initial configuration: create a new entry.
                                 await self.async_set_unique_id(
                                     "pdt_portfolio"
                                 )
@@ -196,8 +192,7 @@ class PDTConfigFlow(
     async def async_oauth_create_entry(self, data):
         """Create or update the OAuth2 config entry."""
 
-        # OAuth reauthentication:
-        # Update the existing entry with the new token data.
+        # OAuth2 reauthentication: update the existing entry.
         if self.source == SOURCE_REAUTH:
             _LOGGER.info(
                 "PDT OAuth2 reauthentication successful"
@@ -208,8 +203,7 @@ class PDTConfigFlow(
                 data_updates=data,
             )
 
-        # Initial OAuth configuration:
-        # Prevent duplicate integrations.
+        # Initial OAuth2 configuration.
         await self.async_set_unique_id("pdt_portfolio")
 
         self._abort_if_unique_id_configured()
