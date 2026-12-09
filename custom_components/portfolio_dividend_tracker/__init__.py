@@ -6,6 +6,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers import config_validation as cv
 
 from .api import PDTApi
 from .const import DOMAIN, ALLOWED_RESOURCES, CLIENT_ID, AUTHORIZE_URL, TOKEN_URL
@@ -14,6 +15,9 @@ from .coordinator import PDTCoordinator
 from .dashboard import async_setup_dashboard
 
 PLATFORMS = ["sensor"]
+
+# This integration is configured exclusively through the config flow.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Register the shared public PDT OAuth app with Home Assistant."""
