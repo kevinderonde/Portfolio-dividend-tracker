@@ -295,7 +295,7 @@ The public app may show **Not verified yet** until PDT approves it. For OAuth2, 
 
 When adding the integration, choose **Inloggen met PDT (OAuth2)** to authorize read-only access in your browser. The integration uses Authorization Code + PKCE and Home Assistant's OAuth session to renew access tokens automatically. Existing personal API-token configurations remain supported; select **Bestaand API-token gebruiken** if preferred.
 
-The OAuth application uses the public client registered with PDT and the redirect URL `https://my.home-assistant.io/redirect/oauth`. Configure your Home Assistant external URL and ensure the OAuth redirect is reachable. If your OAuth session expires or the refresh token is revoked, reconnect the integration.
+The OAuth application uses the public client registered with PDT and the redirect URL `https://my.home-assistant.io/redirect/oauth`. Configure your Home Assistant external URL and ensure the OAuth redirect is reachable. If your OAuth session expires or the refresh token is revoked, Home Assistant starts the integration's reauthentication flow so you can reconnect without removing the integration.
 
 ### Dashboard card
 
@@ -305,4 +305,4 @@ The bundled **PDT Dashboard Card** offers historical portfolio charts, period se
 type: custom:pdt-dashboard-card
 ```
 
-The integration attempts to register the JavaScript resource automatically. If necessary, add `/portfolio_dividend_tracker/pdt-dashboard-card.js?v=057` as a JavaScript module in Home Assistant dashboard resources.
+The integration attempts to register the JavaScript resource automatically. If necessary, add `/portfolio_dividend_tracker/pdt-dashboard-card.js?v=0510` as a JavaScript module in Home Assistant dashboard resources.
