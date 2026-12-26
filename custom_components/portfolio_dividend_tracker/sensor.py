@@ -52,7 +52,9 @@ class PDTSensor(CoordinatorEntity, SensorEntity):
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry_id)}, name="Portfolio Dividend Tracker", manufacturer="Portfolio Dividend Tracker")
         if key not in ("totalBoughtShares", "totalSoldShares"):
             self._attr_device_class = SensorDeviceClass.MONETARY
-        self._attr_state_class = SensorStateClass.MEASUREMENT
+            self._attr_state_class = SensorStateClass.TOTAL
+        else:
+            self._attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
     def native_value(self):

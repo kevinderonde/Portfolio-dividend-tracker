@@ -185,7 +185,7 @@ The dashboard is designed to work directly with the Portfolio Dividend Tracker i
 - **Adjustable chart height** — Change the chart height using a slider.
 - **Visual configuration editor** — Configure the card without manually editing YAML.
 - **Responsive layout** — Adapts to different dashboard sizes and available screen space.
-- **Manual refresh** — Update historical portfolio information whenever needed.
+- **Manual refresh** — Update historical portfolio information whenever needed. Failed history requests do not automatically retry on Home Assistant state changes; use Refresh or select another period.
 - **Home Assistant theme support** — Integrates with your existing dashboard appearance.
 
 ### 📈 Historical performance
@@ -305,4 +305,4 @@ The bundled **PDT Dashboard Card** offers historical portfolio charts, period se
 type: custom:pdt-dashboard-card
 ```
 
-The integration attempts to register the JavaScript resource automatically. If necessary, add `/portfolio_dividend_tracker/pdt-dashboard-card.js?v=0511` as a JavaScript module in Home Assistant dashboard resources.
+The integration attempts to register the JavaScript resource automatically. If necessary, add `/portfolio_dividend_tracker/pdt-dashboard-card.js?v=0512` as a JavaScript module in Home Assistant dashboard resources.

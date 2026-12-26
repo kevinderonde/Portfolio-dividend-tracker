@@ -28,3 +28,15 @@ jobs:
         with:
           persist-credentials: false
       - uses: home-assistant/actions/hassfest@master
+
+  dashboard:
+    name: Dashboard regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/dashboard-card.test.cjs

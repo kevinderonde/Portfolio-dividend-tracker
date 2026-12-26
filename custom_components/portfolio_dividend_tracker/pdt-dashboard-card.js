@@ -1,5 +1,5 @@
 
-/* Portfolio Dividend Tracker dashboard card - v0.3.3 */
+/* Portfolio Dividend Tracker dashboard card - v0.5.12 */
 (() => {
   const DOMAIN = 'portfolio_dividend_tracker';
   const METRICS = {
@@ -41,6 +41,7 @@
       this.loading = false;
       this.error = '';
       this.lastKey = '';
+      this.failed = false;
       this._hass = null;
     }
 
@@ -60,7 +61,9 @@
     set hass(hass) {
       this._hass = hass;
       this.render();
-      if (!this.lastKey && !this.loading) this.load();
+      if (this.config && !this.lastKey && !this.loading && !this.failed) {
+        this.load();
+      }
     }
 
     static getConfigElement() {
@@ -107,7 +110,15 @@
     }
 
     async load() {
-      if (!this._hass || this.loading) return;
+      if (!this._hass || !this.config || this.loading) return;
+
+      // Discard data from a different period, but retain the last successful
+      // result when refreshing the same period.
+      if (this.lastKey !== this.period) {
+        this.points = [];
+        this.lastKey = '';
+        this.lastUpdate = null;
+      }
 
       this.loading = true;
       this.error = '';
@@ -143,11 +154,14 @@
           .filter(t => t && t.values && t.date)
           .sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
+        this.failed = false;
         this.lastKey = this.period;
         this.lastUpdate = Date.now();
       } catch (e) {
+        // A failed request must not be retried by subsequent hass updates.
+        // Refresh (or choosing a different period) is an explicit user action.
+        this.failed = true;
         this.error = e?.message || String(e);
-        this.points = [];
       } finally {
         this.loading = false;
         this.render();
@@ -329,6 +343,11 @@
             text-align: center;
             color: var(--secondary-text-color, #777);
           }
+          .error-notice {
+            color: var(--error-color, #b91c1c);
+            margin: 8px 0;
+            font-size: 13px;
+          }
           .foot {
             display: flex;
             justify-content: space-between;
@@ -370,6 +389,7 @@
               ).join('')}
             </div>
           </div>
+          ${this.error && data.length ? `<div class="error-notice" role="status">API-fout: ${esc(this.error)}. Laatst opgehaalde gegevens worden getoond.</div>` : ''}
           <div class="chart">${chart}</div>
           <div class="foot">
             <span>${data.length} meetpunten · ${esc(this.period.toUpperCase())}</span>

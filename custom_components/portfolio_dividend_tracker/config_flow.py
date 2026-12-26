@@ -7,6 +7,7 @@ from aiohttp import ClientError, ClientTimeout
 from homeassistant.config_entries import SOURCE_REAUTH
 from homeassistant.helpers import config_entry_oauth2_flow
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 
 from .const import API_URL, AUTHORIZE_URL, CLIENT_ID, DOMAIN, TOKEN_URL
 
@@ -131,7 +132,11 @@ class PDTConfigFlow(
 
         return self.async_show_form(
             step_id="api_token",
-            data_schema=vol.Schema({vol.Required("token"): str}),
+            data_schema=vol.Schema({
+                vol.Required("token"): TextSelector(
+                    TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                ),
+            }),
             errors=errors,
         )
 
